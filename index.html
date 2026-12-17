@@ -97,9 +97,9 @@ Fahim</textarea>
 <div id="overlay"><div id="full"></div><div id="anim"><div id="animText"></div></div>
 <div id="wrap"><div id="courtesy">Courtesy- MD RAIHAN KHAN</div><div class="bar" id="bar"></div></div></div>
 <script>
-const API='https://api.restful-api.dev/objects';
+const API='https://api.npoint.io';
 let isOverlay=location.href.includes('overlay');
-let roomId=new URLSearchParams(location.search).get('id')||localStorage.getItem('roomId')||'';
+let roomId=new URLSearchParams(location.search).get('id')||localStorage.getItem('roomId2')||'';
 if(isOverlay){document.body.style.background='transparent';
  document.getElementById('control').style.display='none';
  document.getElementById('overlay').style.display='block'}
@@ -114,17 +114,17 @@ function unpack(a){S={t1:a[0],t2:a[1],totalOvers:a[2],runs:a[3],wkts:a[4],balls:
  bats:a[22].map(p=>({n:p[0],r:p[1],b:p[2],f:p[3],s:p[4],out:p[5]})),
  bowls:a[23].map(p=>({n:p[0],balls:p[1],r:p[2],w:p[3]})),curOverRuns:0}}
 async function publish(){try{
- let body=JSON.stringify({name:'raihan-live',data:[STRIPPED]
- let r;
- if(!roomId){r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body});
-  let o=await r.json();roomId=o.id;localStorage.setItem('roomId',roomId)}
- else r=await fetch(API+'/'+roomId,{method:'PUT',headers:{'Content-Type':'application/json'},body});
+ let body=JSON.stringify({s:pack()});
+ let r=await fetch(API+'/'+roomId,{method:'POST',headers:{'Content-Type':'application/json'},body});
+ if(!roomId||!r.ok){
+  r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body});
+  let o=await r.json();roomId=o.id;localStorage.setItem('roomId2',roomId)}
  sync.innerHTML=(r.ok?'✅ Sent to Overlay':'❌ Send failed '+r.status)+
   '<br>Prism Overlay Link:<br>'+location.origin+location.pathname+'?overlay&id='+roomId;
 }catch(e){sync.textContent='❌ '+e.name+': '+e.message}}
 async function poll(){if(!roomId)return;try{
  let r=await fetch(API+'/'+roomId+'?t='+Date.now());
- let o=await r.json();if(o.data&&o.data.s){unpack(o.data.s);render()}
+ let o=await r.json();if(o.s){unpack(o.s);render()}
 }catch(e){}}
 if(isOverlay){poll();setInterval(poll,2000)}
 function save(){localStorage.setItem('proMatch',JSON.stringify(S));publish();render()}
