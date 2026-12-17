@@ -10,37 +10,33 @@ button{padding:13px;margin:4px;border:0;border-radius:10px;font-size:17px;font-w
 input,select,textarea{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:0;box-sizing:border-box}
 .card{background:#0d2547;padding:12px;border-radius:14px;margin:10px 0}
 #overlay{display:none}#sync{word-break:break-all;line-height:1.6}
-#wrap{position:fixed;left:1.5vw;right:1.5vw;bottom:2vw;z-index:3;
-filter:drop-shadow(0 .6vw 1.2vw #000a)}
-#courtesy{display:inline-block;background:linear-gradient(180deg,#ffe9a8,#e8b93e 55%,#b98212);
-color:#061a38;font-weight:900;font-size:1.5vw;padding:.55vw 3.3vw .55vw 1.6vw;margin-left:2.2vw;
-clip-path:polygon(4% 0,96% 0,100% 100%,0 100%)}
-.bar{margin-top:-1px;background:linear-gradient(180deg,#0b2f63,#061a38 55%,#030f24);
-border:.16vw solid #d4a017;border-radius:1.4vw;display:grid;overflow:hidden;
-grid-template-columns:13.5% 11% 27% 16% 14% 11% 7.5%}
-.cell{padding:.8vw .9vw;border-left:1px solid #d4a01766;display:flex;flex-direction:column;
-justify-content:center;min-width:0;overflow:hidden}
-.cell:first-child{border-left:0;flex-direction:row;align-items:center;gap:.8vw}
-.logoImg{width:6.2vw;height:6.2vw;border-radius:50%;object-fit:cover;border:.24vw solid #d4a017;background:#fff}
-.live{background:#e60012;font-weight:900;font-size:1.4vw;padding:.55vw .9vw;border-radius:.7vw;white-space:nowrap}
-.teamName{font-size:2.5vw;font-weight:900}.teamScore{font-size:3.7vw;font-weight:900;line-height:1.05}
-.teamScore span{color:#e8b93e}.overs{font-size:1.3vw;white-space:nowrap}.overs b{color:#e8b93e}
-.batRow{display:flex;justify-content:space-between;gap:.6vw;font-size:1.65vw;line-height:1.5;white-space:nowrap}
-.batRow b{color:#e8b93e}.batRow small{font-size:1.15vw;color:#cfe3ff}
-.sub{font-size:1.25vw;color:#cfe3ff;white-space:nowrap}.sub b{color:#e8b93e}
-.bowlerName{font-size:1.9vw;white-space:nowrap}.bowlerFig{font-size:1.9vw;color:#e8b93e;font-weight:bold;margin-top:.6vw}
-.target{font-size:1.5vw;line-height:1.45}.target b{color:#e8b93e}
-.label{text-align:center;font-size:1.25vw;font-weight:bold;margin-bottom:.6vw;white-space:nowrap}
-.balls{text-align:center;white-space:nowrap}
-.ball{display:inline-flex;width:2.9vw;height:2.9vw;border-radius:50%;background:#294a73;
-border:.16vw solid #8fb4dd;align-items:center;justify-content:center;font-weight:900;font-size:1.3vw;margin:0 .15vw}
-.W{background:#e60012!important}.f{background:#159947!important}.s{background:#8b2fc9!important}
-.vs{text-align:center}.vs small{color:#e8b93e;font-weight:900;font-size:1.5vw}.vs b{display:block;font-size:2.9vw}
-#full{position:fixed;inset:2vw;background:#061a38f2;border:2px solid #d4a017;border-radius:18px;
+#wrap{position:fixed;left:.6vw;right:.6vw;bottom:1.2vw;z-index:3;filter:drop-shadow(0 .4vw .8vw #000a)}
+.bar{display:grid;grid-template-columns:4.5% 30% 31% 30% 4.5%;align-items:stretch}
+.logoCell{display:flex;align-items:center;justify-content:center;z-index:2}
+.logoImg{width:4.4vw;height:4.4vw;border-radius:50%;object-fit:cover;border:.22vw solid #ffd83d;background:#fff}
+.purple{background:linear-gradient(180deg,#8b3dff,#5b14c9 60%,#3d0a8a);color:#fff;
+padding:.55vw 1.6vw;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.left{clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%);margin-left:-1vw;padding-left:2.2vw}
+.right{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,6% 50%);margin-right:-1vw;padding-right:2.2vw}
+.green{background:linear-gradient(180deg,#00c853,#00913f 60%,#00662c);color:#fff;text-align:center;
+padding:.45vw 1vw;clip-path:polygon(3% 0,97% 0,100% 50%,97% 100%,3% 100%,0 50%);
+display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.batRow{display:flex;justify-content:space-between;font-size:1.55vw;font-weight:900;line-height:1.35;white-space:nowrap;text-transform:uppercase}
+.batRow span:last-child{letter-spacing:.4vw}
+.scoreLine{font-size:2.1vw;font-weight:900;white-space:nowrap;line-height:1.15}
+.scoreLine b{font-size:2.5vw}
+.tossLine{font-size:1.15vw;font-weight:bold;white-space:nowrap;text-transform:uppercase}
+.bowlRow{display:flex;justify-content:space-between;font-size:1.55vw;font-weight:900;white-space:nowrap;text-transform:uppercase}
+.balls{margin-top:.35vw;white-space:nowrap}
+.ball{display:inline-flex;min-width:1.9vw;height:1.9vw;padding:0 .2vw;background:#fff;color:#222;
+align-items:center;justify-content:center;font-weight:900;font-size:1.15vw;margin-right:.25vw;
+clip-path:polygon(15% 0,85% 0,100% 50%,85% 100%,15% 100%,0 50%)}
+.W{background:#e60012!important;color:#fff}.f{background:#00c853!important;color:#fff}.s{background:#ff9800!important;color:#fff}
+#full{position:fixed;inset:2vw;background:#061a38f2;border:2px solid #7b2cff;border-radius:18px;
 padding:18px;display:none;overflow:auto;z-index:5;font-size:1.6vw}
 table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid #ffffff33;text-align:left}
 #anim{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:9;pointer-events:none}
-#anim div{font-size:9vw;font-weight:900;color:#fff;text-shadow:0 0 30px #e8b93e,0 8px 0 #7b2cff;
+#anim div{font-size:9vw;font-weight:900;color:#fff;text-shadow:0 0 30px #00c853,0 8px 0 #7b2cff;
 animation:pop 1s ease infinite alternate;text-align:center}
 @keyframes pop{from{transform:scale(.85) rotate(-2deg)}to{transform:scale(1.08) rotate(2deg)}}
 </style></head><body>
@@ -49,25 +45,28 @@ animation:pop 1s ease infinite alternate;text-align:center}
 <input id="t1" value="BAK"><input id="t2" value="RAI"><input id="overs" type="number" value="20">
 <label>Toss Winner</label><select id="tossWinner"></select>
 <label>Decision</label><select id="tossDecision"><option>Bat</option><option>Bowl</option></select>
-<label>Batting Team XI</label><textarea id="batTeam" rows="6">Rahim
-Soikot
-Rubel
-Babu
-Shahin
-Naim
-Nahid
-Ahmed
-Sagor
-Minhaz</textarea>
-<label>Bowling Team XI</label><textarea id="bowlTeam" rows="6">Sakib
-Foysal
-samir
-hasan
-Riaz
-sakib
-rabbi
-Emtiaz
-Forhan</textarea>
+<label>Batting Team XI</label><textarea id="batTeam" rows="6">Shakib
+Tamim
+Rahim
+Karim
+Mushfiq
+Mahmudullah
+Liton
+Afif
+Taskin
+Shoriful
+Mustafiz</textarea>
+<label>Bowling Team XI</label><textarea id="bowlTeam" rows="6">Mustafizur
+Hasan
+Rana
+Emon
+Rafi
+Nabil
+Arif
+Sumon
+Rasel
+Imran
+Fahim</textarea>
 <button class="util" onclick="setup()">Start Match</button></div>
 <div class="card"><h3 id="score"></h3><div id="info"></div>
 <label>Striker</label><select id="striker" onchange="changePlayer()"></select>
@@ -91,7 +90,7 @@ Forhan</textarea>
 <button class="util" onclick="showGraphic('summary')">Match Summary</button></div>
 <div class="card"><div id="card"></div></div></div>
 <div id="overlay"><div id="full"></div><div id="anim"><div id="animText"></div></div>
-<div id="wrap"><div id="courtesy">Courtesy- MD RAIHAN KHAN</div><div class="bar" id="bar"></div></div></div>
+<div id="wrap"><div class="bar" id="bar"></div></div></div>
 <script>
 const TOPIC='raihan/live/ntb209a59';
 let isOverlay=location.href.includes('overlay');
@@ -119,7 +118,7 @@ function setup(){let bat=batTeam.value.split('\n').filter(Boolean),bowl=bowlTeam
  S={t1:first,t2:first==t1.value?t2.value:t1.value,totalOvers:+overs.value,
  runs:0,wkts:0,balls:0,target:0,inn:1,last:[],thisOver:[],fow:[],partnership:{r:0,b:0},
  lastWicket:'',graphic:'none',result:'',anim:{text:'',ts:0},
- toss:tossWinner.value+' won toss & chose to '+tossDecision.value,
+ toss:tossWinner.value+' won toss to '+tossDecision.value,
  bats:bat.map(n=>({n,r:0,b:0,f:0,s:0,out:''})),bowls:bowl.map(n=>({n,balls:0,r:0,w:0})),
  striker:0,non:1,bowler:0};save()}
 function snap(){hist.push(JSON.stringify(S))} function cb(){return S.bats[S.striker]} function cw(){return S.bowls[S.bowler]}
@@ -132,7 +131,7 @@ function add(label,runs,legal=true){S.runs+=runs;cw().r+=runs;S.partnership.r+=r
  if(legal&&S.balls%6==0){S.thisOver=[];[S.striker,S.non]=[S.non,S.striker];
  alert('Over sesh, notun bowler select koro')}save()}
 function ball(r){snap();cb().r+=r;cb().b++;if(r==4)cb().f++;if(r==6)cb().s++;
- if(r==4)animate('FOUR! 🔥');add(r,r)}
+ if(r==4)animate('FOUR! 🔥');if(r==6)animate('SIX! 🔥');add(r,r)}
 function extra(type){snap();let r=+prompt(type+' mot run?','1')||1;
  if(type=='WD'||type=='NB')add(type,r,false);else{cb().b++;add(type,r)}}
 function wicket(){snap();cb().b++;cb().out=wtype.value;if(wtype.value!='Run Out')cw().w++;S.wkts++;
@@ -158,35 +157,31 @@ function summaryHTML(){return '<h2>Match Summary</h2><h2>'+S.t1+' '+S.runs+'/'+S
  '</table><h3>Bowling</h3><table><tr><th>Bowler</th><th>O</th><th>R</th><th>W</th><th>Econ</th></tr>'+
  S.bowls.map(p=>`<tr><td>${p.n}</td><td>${ov(p.balls)}</td><td>${p.r}</td><td>${p.w}</td><td>${p.balls?(p.r/(p.balls/6)).toFixed(2):'-'}</td></tr>`).join('')+
  '</table><h3>Fall of Wickets</h3>'+(S.fow.join('<br>')||'No wicket yet')}
-function render(){if(!S){bar.innerHTML='<div class="cell">Waiting for Control...</div>';return}
- let crr=S.balls?(S.runs/(S.balls/6)).toFixed(2):'0.00';
+function render(){if(!S){bar.innerHTML='<div></div><div class="purple left">Waiting...</div><div class="green">Control theke Start Match dao</div><div class="purple right"></div><div></div>';return}
  let left=S.totalOvers*6-S.balls,need=S.target?Math.max(0,S.target-S.runs):0;
- let rrr=S.target&&left?(need/(left/6)).toFixed(2):'-';
+ let crr=S.balls?(S.runs/(S.balls/6)).toFixed(2):'0.00';
+ let mid=S.result?S.result:S.target?`Target ${S.target} | Need ${need} off ${left} | CRR ${crr}`:S.toss;
  if(!isOverlay){score.textContent=`${S.t1} ${S.runs}/${S.wkts} (${ov(S.balls)}) vs ${S.t2}`;
-  info.innerHTML=`${S.toss} | ${S.inn==1?'1st':'2nd'} Innings<br>Partnership ${S.partnership.r} (${S.partnership.b}) | Last Wicket ${S.lastWicket||'-'}<br>This Over: ${S.thisOver.join(' ')}`;
+  info.innerHTML=`${S.toss} | Partnership ${S.partnership.r} (${S.partnership.b}) | Last Wicket ${S.lastWicket||'-'}<br>This Over: ${S.thisOver.join(' ')}`;
   striker.innerHTML=S.bats.map((p,i)=>`<option value="${i}" ${i==S.striker?'selected':''}>${p.n}</option>`).join('');
   non.innerHTML=S.bats.map((p,i)=>`<option value="${i}" ${i==S.non?'selected':''}>${p.n}</option>`).join('');
   bowler.innerHTML=S.bowls.map((p,i)=>`<option value="${i}" ${i==S.bowler?'selected':''}>${p.n}</option>`).join('');
   card.innerHTML=summaryHTML()}
  bar.innerHTML=`
- <div class="cell"><img class="logoImg" src="logo.png" onerror="this.outerHTML='<b style=font-size:1.7vw>NTB</b>'">
- <div class="live">● LIVE</div></div>
- <div class="cell"><div class="teamName">${S.t1}</div>
- <div class="teamScore">${S.runs}<span>/</span>${S.wkts}</div>
- <div class="overs">Overs <b>${ov(S.balls)}</b>/${S.totalOvers}</div></div>
- <div class="cell">
- <div class="batRow"><span>● ${cb().n}*</span><span><b>${cb().r}</b> <small>(${cb().b}) 4s:${cb().f} 6s:${cb().s}</small></span></div>
- <div class="batRow"><span>&nbsp;&nbsp;${S.bats[S.non].n}</span><span>${S.bats[S.non].r} <small>(${S.bats[S.non].b}) 4s:${S.bats[S.non].f} 6s:${S.bats[S.non].s}</small></span></div>
- <div class="sub">Partnership <b>${S.partnership.r}</b> (${S.partnership.b})</div></div>
- <div class="cell"><div class="bowlerName">🏏 ${cw().n}</div>
- <div class="bowlerFig">${ov(cw().balls)}-${cw().r}-${cw().w}</div>
- <div class="sub">This Over: <b>${S.thisOver.join(' ')||'-'}</b></div></div>
- <div class="cell"><div class="target">${S.result?'<b>'+S.result+'</b>':S.target?`Target <b>${S.target}</b><br>Need <b>${need}</b> off <b>${left}</b> balls`:`${S.inn==1?'1st':'2nd'} Innings<br>${S.toss}`}<br>
- CRR <b>${crr}</b> | RRR <b>${rrr}</b></div></div>
- <div class="cell"><div class="label">LAST 6 BALLS</div><div class="balls">
- ${S.last.map(x=>`<span class="ball ${x=='W'?'W':x==4?'f':x==6?'s':''}">${x}</span>`).join('')}</div>
- <div class="sub" style="text-align:center">Last Wkt: ${S.lastWicket||'-'}</div></div>
- <div class="cell vs"><small>VS</small><b>${S.t2}</b></div>`;
+ <div class="logoCell"><img class="logoImg" src="logo.png" onerror="this.outerHTML='<b>NTB</b>'"></div>
+ <div class="purple left">
+  <div class="batRow"><span>▶ ${cb().n}</span><span>${cb().r} ${cb().b}</span></div>
+  <div class="batRow"><span>&nbsp;&nbsp;${S.bats[S.non].n}</span><span>${S.bats[S.non].r} ${S.bats[S.non].b}</span></div>
+ </div>
+ <div class="green">
+  <div class="scoreLine">${S.t1} &nbsp;<b>${S.runs}-${S.wkts}</b>&nbsp; (${ov(S.balls)}/${S.totalOvers})</div>
+  <div class="tossLine">${mid}</div>
+ </div>
+ <div class="purple right">
+  <div class="bowlRow"><span>${cw().n}</span><span>${cw().w}-${cw().r} ${ov(cw().balls)}</span></div>
+  <div class="balls">${S.thisOver.map(x=>`<span class="ball ${x=='W'?'W':x==4?'f':x==6?'s':''}">${x}</span>`).join('')}</div>
+ </div>
+ <div class="logoCell"><img class="logoImg" src="logo.png" onerror="this.outerHTML='<b>NTB</b>'"></div>`;
  let showAnim=S.anim&&Date.now()-S.anim.ts<4000;
  anim.style.display=showAnim?'flex':'none';if(showAnim)animText.textContent=S.anim.text;
  full.innerHTML=S.graphic=='summary'?summaryHTML():'';
