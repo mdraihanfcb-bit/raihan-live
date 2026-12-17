@@ -128,7 +128,8 @@ RAI 2 pts</textarea></div>
 <div id="wrap"><div id="courtesy">Courtesy- MD RAIHAN KHAN</div><div class="bar" id="bar"></div></div>
 <div id="ticker"><span id="tickerIn"></span></div></div>
 <script>
-const SYNC='https://ntfy.sh/raihan-live-ntb-209a59-score';
+const TOPIC='raihan-live-ntb-209a59-score';
+const PROXY=u=>'https://corsproxy.io/?url='+encodeURIComponent(u);
 let isOverlay=location.href.includes('overlay');
 if(isOverlay){document.body.style.background='transparent';
  document.getElementById('control').style.display='none';
@@ -147,16 +148,16 @@ function unpack(a){S={t1:a[0],t2:a[1],totalOvers:a[2],runs:a[3],wkts:a[4],balls:
  bowls:a[29].map(p=>({n:p[0],balls:p[1],r:p[2],w:p[3]})),wagon:a[30],pitch:a[31],curOverRuns:0};
  S.batTeam=S.bats.map(p=>p.n);S.bowlTeam=S.bowls.map(p=>p.n)}
 async function publish(){try{
-let r=await fetch(SYNC,{method:'POST',mode:'no-cors',body:pack()});r={ok:true};
+ let r=await fetch(PROXY('https://ntfy.sh/'+TOPIC),{method:'POST',body:pack()});
  sync.textContent=r.ok?'✅ Sent to Overlay '+new Date().toLocaleTimeString():'❌ Send failed '+r.status;
 }catch(e){sync.textContent='❌ '+e.name+': '+e.message}}
 async function poll(){try{
- let r=await fetch(SYNC+'/json?poll=1&since=12h&t='+Date.now());
+ let r=await fetch(PROXY('https://ntfy.sh/'+TOPIC+'/json?poll=1&since=12h')+'&t='+Date.now());
  let lines=(await r.text()).trim().split('\n').filter(Boolean);
  for(let i=lines.length-1;i>=0;i--){let o=JSON.parse(lines[i]);
   if(o.event=='message'&&o.message&&o.message[0]=='['){unpack(JSON.parse(o.message));render();break}}
 }catch(e){}}
-if(isOverlay){poll();setInterval(poll,1500)}
+if(isOverlay){poll();setInterval(poll,2000)}
 function save(){localStorage.setItem('proMatch',JSON.stringify(S));publish();render()}
 function fillToss(){tossWinner.innerHTML=`<option>${t1.value}</option><option>${t2.value}</option>`}
 if(!isOverlay){t1.oninput=fillToss;t2.oninput=fillToss;fillToss()}
