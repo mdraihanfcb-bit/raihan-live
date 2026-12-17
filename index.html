@@ -58,7 +58,7 @@ border-left:8px solid #e8b93e;padding:12px 26px;font-size:28px;font-weight:bold;
 <input id="t1" value="BAK"><input id="t2" value="RAI"><input id="overs" type="number" value="20">
 <label>Toss Winner</label><select id="tossWinner"></select>
 <label>Decision</label><select id="tossDecision"><option>Bat</option><option>Bowl</option></select>
-<label>Batting Team XI (এক লাইনে একজন)</label><textarea id="batTeam" rows="6">Rahim
+<label>Batting Team XI</label><textarea id="batTeam" rows="6">Rahim
 Karim
 Sakib
 Tamim
@@ -109,7 +109,7 @@ Fahim</textarea>
 <option>POWERPLAY</option><option>DRINKS BREAK</option><option>STRATEGIC TIMEOUT</option>
 <option>FREE HIT</option><option>SUPER OVER</option><option>RAIN DELAY</option></select>
 <input placeholder="DLS Par / Revised Target" onchange="S.dls=this.value;save()">
-<input placeholder="Lower Third (নাম / পরিচয়)" onchange="S.lower=this.value;save()">
+<input placeholder="Lower Third" onchange="S.lower=this.value;save()">
 <input placeholder="Ticker" onchange="S.ticker=this.value;save()">
 <button class="util" onclick="showGraphic('none')">Scorebar</button>
 <button class="util" onclick="showGraphic('xi')">Playing XI</button>
@@ -134,14 +134,27 @@ if(isOverlay){document.body.style.background='transparent';
  document.getElementById('control').style.display='none';
  document.getElementById('overlay').style.display='block'}
 let S=isOverlay?null:JSON.parse(localStorage.getItem('proMatch')||'null'),hist=[];
-async function publish(){try{await fetch(SYNC,{method:'POST',body:JSON.stringify(S)});
- sync.textContent='✅ Sent to Overlay '+new Date().toLocaleTimeString();
-}catch(e){sync.textContent='❌ Send failed'}}
+function pack(){return JSON.stringify([S.t1,S.t2,S.totalOvers,S.runs,S.wkts,S.balls,S.target,S.inn,
+ S.last,S.thisOver,S.fow,S.partnership.r,S.partnership.b,S.lastWicket,S.badge,S.dls,S.lower,S.graphic,
+ S.ticker,S.points,S.overRuns,S.result,S.anim.text,S.anim.ts,S.toss,S.striker,S.non,S.bowler,
+ S.bats.map(p=>[p.n,p.r,p.b,p.f,p.s,p.out]),S.bowls.map(p=>[p.n,p.balls,p.r,p.w]),
+ S.wagon,S.pitch])}
+function unpack(a){S={t1:a[0],t2:a[1],totalOvers:a[2],runs:a[3],wkts:a[4],balls:a[5],target:a[6],inn:a[7],
+ last:a[8],thisOver:a[9],fow:a[10],partnership:{r:a[11],b:a[12]},lastWicket:a[13],badge:a[14],dls:a[15],
+ lower:a[16],graphic:a[17],ticker:a[18],points:a[19],overRuns:a[20],result:a[21],
+ anim:{text:a[22],ts:a[23]},toss:a[24],striker:a[25],non:a[26],bowler:a[27],
+ bats:a[28].map(p=>({n:p[0],r:p[1],b:p[2],f:p[3],s:p[4],out:p[5]})),
+ bowls:a[29].map(p=>({n:p[0],balls:p[1],r:p[2],w:p[3]})),wagon:a[30],pitch:a[31],curOverRuns:0};
+ S.batTeam=S.bats.map(p=>p.n);S.bowlTeam=S.bowls.map(p=>p.n)}
+async function publish(){try{
+ let r=await fetch(SYNC,{method:'POST',body:pack()});
+ sync.textContent=r.ok?'✅ Sent to Overlay '+new Date().toLocaleTimeString():'❌ Send failed '+r.status;
+}catch(e){sync.textContent='❌ Send failed, internet check koro'}}
 async function poll(){try{
  let r=await fetch(SYNC+'/json?poll=1&since=12h&t='+Date.now());
  let lines=(await r.text()).trim().split('\n').filter(Boolean);
  for(let i=lines.length-1;i>=0;i--){let o=JSON.parse(lines[i]);
-  if(o.event=='message'&&o.message){S=JSON.parse(o.message);render();break}}
+  if(o.event=='message'&&o.message&&o.message[0]=='['){unpack(JSON.parse(o.message));render();break}}
 }catch(e){}}
 if(isOverlay){poll();setInterval(poll,1500)}
 function save(){localStorage.setItem('proMatch',JSON.stringify(S));publish();render()}
@@ -168,7 +181,7 @@ function add(label,runs,legal=true){S.runs+=runs;cw().r+=runs;S.partnership.r+=r
  if(legal&&S.balls%6==0){S.overRuns.push(S.curOverRuns);S.curOverRuns=0;S.thisOver=[];
  [S.striker,S.non]=[S.non,S.striker];alert('Over sesh, notun bowler select koro')}save()}
 function ball(r){snap();let before=cb().r;cb().r+=r;cb().b++;if(r==4)cb().f++;if(r==6)cb().s++;
- S.wagon.push({dir:wagonDir.value,r});S.pitch.push(pitchLen.value);
+ S.wagon.push([wagonDir.value,r]);S.pitch.push(pitchLen.value);
  if(r==4)animate('FOUR! 🔥');if(r==6)animate('SIX! 🚀');
  if(before<50&&cb().r>=50)animate(cb().n+' FIFTY! 🎉');
  if(before<100&&cb().r>=100)animate(cb().n+' CENTURY! 💯');
@@ -235,7 +248,7 @@ function render(){if(!S){bar.innerHTML='<div class="cell">Waiting for Control...
  if(S.graphic=='xi')g=`<h2>Playing XI</h2><div style="display:flex;gap:40px"><div><h3>${S.t1}</h3>${S.batTeam.join('<br>')}</div><div><h3>${S.t2}</h3>${S.bowlTeam.join('<br>')}</div></div>`;
  if(S.graphic=='card')g=cardHTML();
  if(S.graphic=='fow')g='<h2>Fall of Wickets</h2>'+(S.fow.join('<br>')||'No wicket yet');
- if(S.graphic=='wagon'){let dirs={};S.wagon.forEach(w=>dirs[w.dir]=(dirs[w.dir]||0)+w.r);
+ if(S.graphic=='wagon'){let dirs={};S.wagon.forEach(w=>dirs[w[0]]=(dirs[w[0]]||0)+w[1]);
   g='<h2>Wagon Wheel</h2>'+Object.entries(dirs).map(([d,r])=>d+': '+r+' runs').join('<br>')}
  if(S.graphic=='pitch'){let lens={};S.pitch.forEach(p=>lens[p]=(lens[p]||0)+1);
   g='<h2>Pitch Map</h2>'+Object.entries(lens).map(([p,c])=>p+': '+c+' balls').join('<br>')}
