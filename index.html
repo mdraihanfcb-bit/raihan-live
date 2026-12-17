@@ -12,30 +12,27 @@ input,select,textarea{width:100%;padding:10px;margin:5px 0;border-radius:8px;bor
 #wrap{position:fixed;left:14px;right:14px;bottom:28px}
 #courtesy{display:inline-block;background:linear-gradient(90deg,#8a6508,#d4a017,#8a6508);color:#061a38;
 font-weight:900;font-size:14px;letter-spacing:1px;padding:5px 18px 5px 12px;margin-left:18px;
-clip-path:polygon(0 0,100% 0,96% 100%,0 100%);border-radius:6px 10px 0 0}
+clip-path:polygon(0 0,100% 0,96% 100%,0 100%)}
 .bar{background:linear-gradient(180deg,#0a2d5e,#061a38 60%,#04122a);border:2px solid #d4a017;
-border-radius:14px;box-shadow:0 6px 24px #000c,inset 0 1px 0 #ffffff55;
-display:grid;grid-template-columns:105px 165px 1.25fr 1.35fr 1.15fr 105px;align-items:stretch;overflow:hidden}
+border-radius:14px;box-shadow:0 6px 24px #000c;display:grid;
+grid-template-columns:110px 165px 1.25fr 1.35fr 1.15fr 105px;overflow:hidden}
 .cell{padding:10px 12px;border-left:2px solid #d4a01788;display:flex;flex-direction:column;justify-content:center}
-.cell:first-child{border-left:0;align-items:center;text-align:center;background:radial-gradient(circle at 50% 35%,#16407c,#061a38)}
-.logo{font-size:30px;font-weight:900;line-height:.9}.logo span{color:#ffc928}
-.live{background:#e11;color:#fff;font-weight:900;padding:2px 10px;border-radius:5px;margin-top:5px;letter-spacing:2px}
-.team{font-size:34px;font-weight:900;line-height:1}.team b{color:#ffc928}
-.overs{color:#cfe2ff;font-size:15px;margin-top:5px}.overs b{color:#fff}
-.bat{font-size:19px;line-height:1.45}.bat b{color:#ffc928}
-.bowler{font-size:17px;color:#cfe2ff}.bowler b{color:#fff}
-.target{font-size:18px;line-height:1.4}.target b{color:#ffc928}
-.need{font-weight:900}.rates{color:#cfe2ff}.rates b{color:#fff}
+.cell:first-child{border-left:0;align-items:center;background:radial-gradient(circle at 50% 35%,#16407c,#061a38)}
+.logoImg{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid #d4a017}
+.live{background:#e11;font-weight:900;padding:2px 10px;border-radius:5px;margin-top:5px;letter-spacing:2px}
+.team{font-size:34px;font-weight:900}.team b{color:#ffc928}
+.overs{color:#cfe2ff}.bat{font-size:19px;line-height:1.45}.bat b{color:#ffc928}
+.bowler{color:#cfe2ff}.target{font-size:18px;line-height:1.4}.target b{color:#ffc928}
 .label{font-size:12px;letter-spacing:2px;color:#cfe2ff;font-weight:bold;margin-bottom:5px}
 .ball{display:inline-flex;width:36px;height:36px;border-radius:50%;background:#fff;color:#000;
-align-items:center;justify-content:center;font-weight:900;font-size:17px;margin-right:5px;box-shadow:inset 0 -3px 6px #0003}
+align-items:center;justify-content:center;font-weight:900;margin-right:5px}
 .W{background:#e11!important;color:#fff}.f{background:#1683ff!important;color:#fff}.s{background:#7b2cff!important;color:#fff}
-.vs{text-align:center;font-size:18px;color:#cfe2ff}.vs b{display:block;font-size:34px;color:#fff}
-#ticker{position:fixed;left:0;right:0;bottom:0;background:#000;color:#ffc928;padding:5px;white-space:nowrap;overflow:hidden}
+.vs{text-align:center;color:#cfe2ff}.vs b{display:block;font-size:34px;color:#fff}
+#ticker{position:fixed;left:0;right:0;bottom:0;background:#000;color:#ffc928;padding:5px;overflow:hidden;white-space:nowrap}
 #full{position:fixed;inset:40px;background:#061a38ee;border:2px solid #d4a017;border-radius:18px;padding:20px;display:none;overflow:auto;z-index:5}
 table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid #ffffff33;text-align:left}
 .barGraph{display:flex;align-items:end;gap:4px;height:120px}.col{background:#ffc928;width:24px;text-align:center;color:#000}
-@media(max-width:900px){.bar{grid-template-columns:78px 125px 1.2fr 1.2fr 1fr 78px}.team{font-size:25px}.bat{font-size:15px}.target{font-size:14px}.ball{width:28px;height:28px}}
+@media(max-width:900px){.bar{grid-template-columns:85px 125px 1.2fr 1.2fr 1fr 78px}.team{font-size:25px}.bat{font-size:15px}.target{font-size:14px}.ball{width:28px;height:28px}.logoImg{width:56px;height:56px}}
 </style></head><body>
 <div id="control"><h2>🏏 Raihan Live Pro Control</h2>
 <div class="card"><h3>Match Setup</h3>
@@ -66,12 +63,10 @@ Imran
 Fahim</textarea>
 <input id="tickerText" value="Welcome to NTB Live Cricket">
 <button class="util" onclick="setup()">Start Match</button></div>
-
 <div class="card"><h3 id="score"></h3><div id="info"></div>
 <label>Striker</label><select id="striker" onchange="changePlayer()"></select>
 <label>Non-Striker</label><select id="non" onchange="changePlayer()"></select>
 <label>Bowler</label><select id="bowler" onchange="changePlayer()"></select></div>
-
 <div class="card"><h3>Runs</h3>
 <button class="run" onclick="ball(0)">0</button><button class="run" onclick="ball(1)">1</button>
 <button class="run" onclick="ball(2)">2</button><button class="run" onclick="ball(3)">3</button>
@@ -84,13 +79,12 @@ Fahim</textarea>
 <button class="wkt" onclick="wicket()">WICKET</button>
 <button class="util" onclick="undo()">Undo</button><button class="util" onclick="swap()">Swap Strike</button>
 <button class="util" onclick="innings()">Innings Break</button></div>
-
 <div class="card"><h3>Status / Graphics</h3>
-<select id="badge" onchange="setBadge()"><option>LIVE</option><option>REPLAY</option><option>DRS REVIEW</option>
+<select id="badge" onchange="S.badge=this.value;save()"><option>LIVE</option><option>REPLAY</option><option>DRS REVIEW</option>
 <option>POWERPLAY</option><option>DRINKS BREAK</option><option>STRATEGIC TIMEOUT</option>
 <option>FREE HIT</option><option>SUPER OVER</option><option>RAIN DELAY</option></select>
-<input id="dls" placeholder="DLS Par / Revised Target" onchange="S.dls=this.value;save()">
-<input id="lower" placeholder="Lower Third" onchange="S.lower=this.value;save()">
+<input placeholder="DLS Par / Revised Target" onchange="S.dls=this.value;save()">
+<input placeholder="Lower Third" onchange="S.lower=this.value;save()">
 <button class="util" onclick="showGraphic('none')">Scorebar</button>
 <button class="util" onclick="showGraphic('xi')">Playing XI</button>
 <button class="util" onclick="showGraphic('card')">Scorecard</button>
@@ -104,7 +98,6 @@ RAI 2 pts</textarea></div>
 <div id="overlay"><div id="full"></div>
 <div id="wrap"><div id="courtesy">Courtesy- MD RAIHAN KHAN</div><div class="bar" id="bar"></div></div>
 <div id="ticker"></div></div>
-
 <script>
 let S=JSON.parse(localStorage.getItem('proMatch')||'null'),hist=[];
 function save(){localStorage.setItem('proMatch',JSON.stringify(S));render()}
@@ -140,15 +133,14 @@ function innings(){snap();S.target=S.runs+1;S.inn=2;[S.t1,S.t2]=[S.t2,S.t1];[S.b
  S.bats=S.batTeam.map(n=>({n,r:0,b:0,f:0,s:0,out:''}));S.bowls=S.bowlTeam.map(n=>({n,balls:0,r:0,w:0}));
  Object.assign(S,{runs:0,wkts:0,balls:0,last:[],thisOver:[],fow:[],striker:0,non:1,bowler:0,partnership:{r:0,b:0}});save()}
 function changePlayer(){S.striker=+striker.value;S.non=+non.value;S.bowler=+bowler.value;save()}
-function setBadge(){S.badge=badge.value;save()} function showGraphic(g){S.graphic=g;save()}
-function ov(b){return Math.floor(b/6)+'.'+b%6}
+function showGraphic(g){S.graphic=g;save()} function ov(b){return Math.floor(b/6)+'.'+b%6}
 function cardHTML(){return '<h2>'+S.t1+' '+S.runs+'/'+S.wkts+'</h2><table><tr><th>Batter</th><th></th><th>R</th><th>B</th><th>4s</th><th>6s</th></tr>'+
  S.bats.map(p=>`<tr><td>${p.n}</td><td>${p.out}</td><td>${p.r}</td><td>${p.b}</td><td>${p.f}</td><td>${p.s}</td></tr>`).join('')+
  '</table><h3>Bowling</h3><table><tr><th>Bowler</th><th>O</th><th>R</th><th>W</th></tr>'+
  S.bowls.map(p=>`<tr><td>${p.n}</td><td>${ov(p.balls)}</td><td>${p.r}</td><td>${p.w}</td></tr>`).join('')+'</table>'}
 function render(){if(!S)return;let crr=S.balls?(S.runs/(S.balls/6)).toFixed(2):'0.00';
- let left=S.totalOvers*6-S.balls,needRuns=S.target?Math.max(0,S.target-S.runs):0;
- let rrr=S.target&&left?(needRuns/(left/6)).toFixed(2):'-';
+ let left=S.totalOvers*6-S.balls,need=S.target?Math.max(0,S.target-S.runs):0;
+ let rrr=S.target&&left?(need/(left/6)).toFixed(2):'-';
  if(score){score.textContent=`${S.t1} ${S.runs}/${S.wkts} (${ov(S.balls)}) vs ${S.t2}`;
   info.innerHTML=`${S.toss}<br>Partnership ${S.partnership.r} (${S.partnership.b}) | Last Wicket ${S.lastWicket||'-'}`;
   striker.innerHTML=S.bats.map((p,i)=>`<option value="${i}" ${i==S.striker?'selected':''}>${p.n}</option>`).join('');
@@ -156,15 +148,15 @@ function render(){if(!S)return;let crr=S.balls?(S.runs/(S.balls/6)).toFixed(2):'
   bowler.innerHTML=S.bowls.map((p,i)=>`<option value="${i}" ${i==S.bowler?'selected':''}>${p.n}</option>`).join('');
   card.innerHTML=cardHTML()}
  bar.innerHTML=`
- <div class="cell"><div class="logo">NTB</div><div class="live">${S.badge}</div></div>
+ <div class="cell"><img class="logoImg" src="logo.png" onerror="this.outerHTML='<div style=font-size:28px;font-weight:900>NTB</div>'">
+ <div class="live">${S.badge}</div></div>
  <div class="cell"><div class="team">${S.t1} <b>${S.runs}/${S.wkts}</b></div>
- <div class="overs">Overs <b>${ov(S.balls)}</b> &nbsp; ${S.inn==1?'1st':'2nd'} Inn</div></div>
+ <div class="overs">Overs <b>${ov(S.balls)}</b> ${S.inn==1?'1st':'2nd'} Inn</div></div>
  <div class="cell"><div class="bat">${cb().n} <b>${cb().r}* (${cb().b})</b><br>
  ${S.bats[S.non].n} ${S.bats[S.non].r} (${S.bats[S.non].b})</div>
  <div class="bowler">${cw().n} <b>${ov(cw().balls)}-${cw().r}-${cw().w}</b></div></div>
- <div class="cell"><div class="target">${S.target?`Target <b>${S.target}</b><br><span class="need">Need ${needRuns} in ${left} balls</span>`:`${S.toss}`}<br>
- <span class="rates">CRR <b>${crr}</b> &nbsp;|&nbsp; RRR <b>${rrr}</b></span>
- ${S.dls?'<br>DLS '+S.dls:''}${S.lower?'<br>'+S.lower:''}</div></div>
+ <div class="cell"><div class="target">${S.target?`Target <b>${S.target}</b><br><b>Need ${need} in ${left} balls</b>`:S.toss}<br>
+ CRR <b>${crr}</b> | RRR <b>${rrr}</b>${S.dls?'<br>DLS '+S.dls:''}${S.lower?'<br>'+S.lower:''}</div></div>
  <div class="cell"><div class="label">LAST 6 BALLS</div><div>
  ${S.last.map(x=>`<span class="ball ${x=='W'?'W':x==4?'f':x==6?'s':''}">${x}</span>`).join('')}</div></div>
  <div class="cell vs">VS<b>${S.t2}</b></div>`;
