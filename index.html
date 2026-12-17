@@ -84,4 +84,13 @@ Fahim</textarea>
 <button class="extra" onclick="extra('B')">Bye</button><button class="extra" onclick="extra('LB')">Leg Bye</button>
 <h3>Wicket</h3>
 <select id="wtype"><option>Bowled</option><option>Caught</option><option>LBW</option><option>Run Out</option><option>Stumped</option></select>
-<button class
+<button class="wkt" onclick="wicket()">WICKET</button>
+<button class="util" onclick="undo()">Undo</button><button class="util" onclick="swap()">Swap Strike</button>
+<button class="util" onclick="innings()">Innings Break</button></div>
+<div class="card"><h3>Status / Graphics</h3>
+<select onchange="S.badge=this.value;save()"><option>LIVE</option><option>REPLAY</option><option>DRS REVIEW</option>
+<option>POWERPLAY</option><option>DRINKS BREAK</option><option>STRATEGIC TIMEOUT</option>
+<option>FREE HIT</option><option>SUPER OVER</option><option>RAIN DELAY</option></select>
+<input placeholder="DLS Par / Revised Target" onchange="S.dls=this.value;save()">
+<input placeholder="Lower Third" onchange="S.lower=this.value;save()">
+<button
