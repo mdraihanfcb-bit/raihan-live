@@ -10,41 +10,39 @@ button{padding:13px;margin:4px;border:0;border-radius:10px;font-size:17px;font-w
 input,select,textarea{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:0;box-sizing:border-box}
 .card{background:#0d2547;padding:12px;border-radius:14px;margin:10px 0}
 #overlay{display:none}#sync{word-break:break-all;line-height:1.6}
-#wrap{position:fixed;left:18px;right:18px;bottom:24px;filter:drop-shadow(0 8px 18px #000a);z-index:3}
+#wrap{position:fixed;left:1.5vw;right:1.5vw;bottom:2vw;z-index:3;
+filter:drop-shadow(0 .6vw 1.2vw #000a)}
 #courtesy{display:inline-block;background:linear-gradient(180deg,#ffe9a8,#e8b93e 55%,#b98212);
-color:#061a38;font-weight:900;font-size:19px;padding:7px 42px 7px 20px;margin-left:28px;
+color:#061a38;font-weight:900;font-size:1.5vw;padding:.55vw 3.3vw .55vw 1.6vw;margin-left:2.2vw;
 clip-path:polygon(4% 0,96% 0,100% 100%,0 100%)}
 .bar{margin-top:-1px;background:linear-gradient(180deg,#0b2f63,#061a38 55%,#030f24);
-border:2px solid #d4a017;border-radius:18px;display:grid;overflow:hidden;min-height:118px;
-grid-template-columns:185px 155px 1.45fr .95fr 1.3fr 1.35fr 125px}
-.cell{padding:10px 14px;border-left:1px solid #d4a01766;display:flex;flex-direction:column;justify-content:center}
-.cell:first-child{border-left:0;flex-direction:row;align-items:center;gap:12px}
-.logoImg{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid #d4a017;background:#fff}
-.live{background:#e60012;font-weight:900;font-size:19px;padding:7px 14px;border-radius:9px}
-.teamName{font-size:34px;font-weight:900}.teamScore{font-size:52px;font-weight:900;line-height:1.05}
-.teamScore span{color:#e8b93e}.overs{font-size:18px}.overs b{color:#e8b93e}
-.batRow{display:flex;justify-content:space-between;font-size:24px;line-height:1.45}
-.batRow b{color:#e8b93e}.batRow small{font-size:18px;color:#cfe3ff}
-.sub{font-size:17px;color:#cfe3ff}.sub b{color:#e8b93e}
-.bowlerName{font-size:26px}.bowlerFig{font-size:26px;color:#e8b93e;font-weight:bold;margin-top:8px}
-.target{font-size:21px;line-height:1.45}.target b{color:#e8b93e}
-.label{text-align:center;font-size:17px;font-weight:bold;margin-bottom:8px}.balls{text-align:center}
-.ball{display:inline-flex;width:42px;height:42px;border-radius:50%;background:#294a73;
-border:2px solid #8fb4dd;align-items:center;justify-content:center;font-weight:900;font-size:19px;margin:0 3px}
+border:.16vw solid #d4a017;border-radius:1.4vw;display:grid;overflow:hidden;
+grid-template-columns:13.5% 11% 27% 16% 14% 11% 7.5%}
+.cell{padding:.8vw .9vw;border-left:1px solid #d4a01766;display:flex;flex-direction:column;
+justify-content:center;min-width:0;overflow:hidden}
+.cell:first-child{border-left:0;flex-direction:row;align-items:center;gap:.8vw}
+.logoImg{width:6.2vw;height:6.2vw;border-radius:50%;object-fit:cover;border:.24vw solid #d4a017;background:#fff}
+.live{background:#e60012;font-weight:900;font-size:1.4vw;padding:.55vw .9vw;border-radius:.7vw;white-space:nowrap}
+.teamName{font-size:2.5vw;font-weight:900}.teamScore{font-size:3.7vw;font-weight:900;line-height:1.05}
+.teamScore span{color:#e8b93e}.overs{font-size:1.3vw;white-space:nowrap}.overs b{color:#e8b93e}
+.batRow{display:flex;justify-content:space-between;gap:.6vw;font-size:1.65vw;line-height:1.5;white-space:nowrap}
+.batRow b{color:#e8b93e}.batRow small{font-size:1.15vw;color:#cfe3ff}
+.sub{font-size:1.25vw;color:#cfe3ff;white-space:nowrap}.sub b{color:#e8b93e}
+.bowlerName{font-size:1.9vw;white-space:nowrap}.bowlerFig{font-size:1.9vw;color:#e8b93e;font-weight:bold;margin-top:.6vw}
+.target{font-size:1.5vw;line-height:1.45}.target b{color:#e8b93e}
+.label{text-align:center;font-size:1.25vw;font-weight:bold;margin-bottom:.6vw;white-space:nowrap}
+.balls{text-align:center;white-space:nowrap}
+.ball{display:inline-flex;width:2.9vw;height:2.9vw;border-radius:50%;background:#294a73;
+border:.16vw solid #8fb4dd;align-items:center;justify-content:center;font-weight:900;font-size:1.3vw;margin:0 .15vw}
 .W{background:#e60012!important}.f{background:#159947!important}.s{background:#8b2fc9!important}
-.vs{text-align:center}.vs small{color:#e8b93e;font-weight:900;font-size:20px}.vs b{display:block;font-size:42px}
-#full{position:fixed;inset:26px;background:#061a38f2;border:2px solid #d4a017;border-radius:18px;padding:18px;display:none;overflow:auto;z-index:5}
+.vs{text-align:center}.vs small{color:#e8b93e;font-weight:900;font-size:1.5vw}.vs b{display:block;font-size:2.9vw}
+#full{position:fixed;inset:2vw;background:#061a38f2;border:2px solid #d4a017;border-radius:18px;
+padding:18px;display:none;overflow:auto;z-index:5;font-size:1.6vw}
 table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid #ffffff33;text-align:left}
 #anim{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:9;pointer-events:none}
-#anim div{font-size:120px;font-weight:900;color:#fff;text-shadow:0 0 30px #e8b93e,0 8px 0 #7b2cff;
+#anim div{font-size:9vw;font-weight:900;color:#fff;text-shadow:0 0 30px #e8b93e,0 8px 0 #7b2cff;
 animation:pop 1s ease infinite alternate;text-align:center}
 @keyframes pop{from{transform:scale(.85) rotate(-2deg)}to{transform:scale(1.08) rotate(2deg)}}
-@media(max-width:1100px){.bar{grid-template-columns:135px 112px 1.4fr .9fr 1.25fr 1.25fr 92px;min-height:94px}
-.logoImg{width:62px;height:62px}.live{font-size:14px;padding:5px 9px}
-.teamName{font-size:24px}.teamScore{font-size:36px}.overs,.sub{font-size:13px}
-.batRow{font-size:17px}.batRow small{font-size:13px}.bowlerName,.bowlerFig{font-size:18px}
-.target{font-size:15px}.ball{width:31px;height:31px;font-size:14px}.label{font-size:12px}
-.vs b{font-size:30px}#courtesy{font-size:14px}#anim div{font-size:70px}}
 </style></head><body>
 <div id="control"><h2>🏏 Raihan Live Control</h2><div id="sync">Connecting...</div>
 <div class="card"><h3>Match Setup</h3>
@@ -174,7 +172,7 @@ function render(){if(!S){bar.innerHTML='<div class="cell">Waiting for Control...
   bowler.innerHTML=S.bowls.map((p,i)=>`<option value="${i}" ${i==S.bowler?'selected':''}>${p.n}</option>`).join('');
   card.innerHTML=summaryHTML()}
  bar.innerHTML=`
- <div class="cell"><img class="logoImg" src="logo.png" onerror="this.outerHTML='<b style=font-size:24px>NTB</b>'">
+ <div class="cell"><img class="logoImg" src="logo.png" onerror="this.outerHTML='<b style=font-size:1.7vw>NTB</b>'">
  <div class="live">● LIVE</div></div>
  <div class="cell"><div class="teamName">${S.t1}</div>
  <div class="teamScore">${S.runs}<span>/</span>${S.wkts}</div>
