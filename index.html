@@ -1,0 +1,63 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NTB Live</title>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<style>
+body{font-family:Arial;background:#07122e;color:#fff;margin:0;padding:12px}
+body.overlay{background:transparent;padding:0}
+button{padding:16px;margin:4px;border:0;border-radius:10px;font-size:18px;font-weight:bold}
+.gold{background:#f5b301}.red{background:#e11;color:#fff}.blue{background:#1647c5;color:#fff}
+#bar{position:fixed;left:4px;right:4px;bottom:8px;background:linear-gradient(90deg,#07122e,#123a9e);border:2px solid #f5b301;border-radius:12px;padding:8px;display:flex;gap:8px;align-items:center;justify-content:space-between;font-weight:bold;font-size:13px}
+.ball{background:#fff;color:#000;border-radius:50%;padding:3px 6px;margin:1px}
+</style></head><body>
+<div id="control"><h2>🏏 NTB Control</h2><div id="score"></div>
+<button onclick="setup()">⚙️ Setup / Toss / XI</button><br>
+<button onclick="run(0)">0</button><button onclick="run(1)">1</button><button onclick="run(2)">2</button><button onclick="run(3)">3</button>
+<button class="gold" onclick="run(4)">4</button><button class="gold" onclick="run(6)">6</button><br>
+<button class="red" onclick="wicket()">WICKET</button><button onclick="extra('Wd')">WIDE</button>
+<button onclick="extra('Nb')">NO BALL</button><button onclick="extra('B')">BYE</button><button onclick="extra('Lb')">LEG BYE</button><br>
+<button class="blue" onclick="swap()">🔄 Swap Strike</button>
+<button class="blue" onclick="changeBat()">🏏 Change Batsman</button>
+<button class="blue" onclick="changeBowl()">⚾ Change Bowler</button><br>
+<button onclick="undo()">↩️ UNDO</button><button onclick="newInnings()">2nd Innings</button>
+<button class="red" onclick="resetMatch()">Reset</button></div>
+<div id="bar"></div>
+<script>
+firebase.initializeApp({apiKey:"AIzaSyDxgQrrn3cDmMBK7MMZnSn4WLARUystm14",authDomain:"raihan-live.firebaseapp.com",databaseURL:"https://raihan-live-default-rtdb.firebaseio.com",projectId:"raihan-live",appId:"1:759081770475:web:f6ca201f4c6298cc304dae"});
+const db=firebase.database().ref("match2");
+let def={bat:"BAK",bowl:"RAI",score:0,wk:0,balls:0,target:0,overs:20,s:{n:"Batsman 1",r:0,b:0},ns:{n:"Batsman 2",r:0,b:0},bw:{n:"Bowler",balls:0,r:0,w:0},last:[],hist:[]};
+let S=JSON.parse(JSON.stringify(def));
+if(location.search.includes("overlay")){document.body.classList.add("overlay");document.getElementById("control").style.display="none"}
+db.on("value",e=>{if(e.val())S={...def,...e.val()};draw()});
+function save(){db.set(S)} function ov(b){return Math.floor(b/6)+"."+b%6}
+function draw(){let need=S.target?`Target ${S.target}<br>Need ${S.target-S.score} in ${S.overs*6-S.balls}`:"";
+let crr=S.balls?(S.score/(S.balls/6)).toFixed(2):"0.00";
+let h=`<span>🔴 NTB</span><span>${S.bat||"BAK"} ${S.score}/${S.wk}<br><small>Ov ${ov(S.balls)}</small></span>
+<span>${S.s.n} ${S.s.r}* (${S.s.b})<br>${S.ns.n} ${S.ns.r} (${S.ns.b})</span>
+<span>${S.bw.n}<br>${ov(S.bw.balls)}-${S.bw.r}-${S.bw.w}</span>
+<span>${need}<br><small>CRR ${crr}</small></span>
+<span>${(S.last||[]).slice(-6).map(x=>`<span class="ball">${x}</span>`).join("")}</span><span>vs ${S.bowl||"RAI"}</span>`;
+bar.innerHTML=h;score.innerHTML=h}
+function push(){S.hist=S.hist||[];S.hist.push(JSON.stringify({...S,hist:[]}));if(S.hist.length>50)S.hist.shift()}
+function ballDone(r){S.balls++;S.bw.balls++;S.last.push(r);if(r%2)swap(false);if(S.balls%6==0){swap(false);setTimeout(changeBowl,300)}}
+function run(r){push();S.score+=r;S.s.r+=r;S.s.b++;S.bw.r+=r;ballDone(r);save()}
+function extra(t){push();let r=+prompt(t+" মোট কত রান?","1")||1;S.score+=r;S.bw.r+=r;
+if(t=="B"||t=="Lb"){S.s.b++;ballDone(r)}else{S.last.push(t+r);if((r-1)%2)swap(false)}save()}
+function wicket(){push();let type=prompt("Bowled/Caught/LBW/Run Out/Stumped","Bowled");
+if(type=="Caught"||type=="Run Out")prompt("Fielder কে?");
+S.wk++;S.s.b++;S.balls++;S.bw.balls++;if(type!="Run Out")S.bw.w++;S.last.push("W");
+S.s={n:prompt("নতুন Batsman")||"New",r:0,b:0};if(S.balls%6==0){swap(false);setTimeout(changeBowl,300)}save()}
+function swap(sv=true){[S.s,S.ns]=[S.ns,S.s];if(sv)save()}
+function changeBat(){let n=prompt("নতুন Batsman এর নাম");if(!n)return;
+if(confirm("OK=Striker, Cancel=Non-striker"))S.s={n:n,r:0,b:0};else S.ns={n:n,r:0,b:0};save()}
+function changeBowl(){let n=prompt("নতুন Bowler",S.bw.n);if(n&&n!=S.bw.n)S.bw={n:n,balls:0,r:0,w:0};save()}
+function undo(){if(!S.hist?.length)return;let h=S.hist;S=JSON.parse(h.pop());S.hist=h;save()}
+function setup(){S.bat=prompt("Batting Team",S.bat);S.bowl=prompt("Bowling Team",S.bowl);
+S.overs=+prompt("কত ওভার?",S.overs)||20;S.s.n=prompt("Striker",S.s.n);
+S.ns.n=prompt("Non-striker",S.ns.n);S.bw.n=prompt("Bowler",S.bw.n);save()}
+function newInnings(){S.target=S.score+1;[S.bat,S.bowl]=[S.bowl,S.bat];S.score=0;S.wk=0;S.balls=0;S.last=[];
+S.s={n:prompt("Striker"),r:0,b:0};S.ns={n:prompt("Non-striker"),r:0,b:0};S.bw={n:prompt("Bowler"),balls:0,r:0,w:0};save()}
+function resetMatch(){if(confirm("Reset?")){S=JSON.parse(JSON.stringify(def));save()}}
+draw();
+</script></body></html>
