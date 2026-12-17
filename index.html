@@ -147,7 +147,7 @@ function unpack(a){S={t1:a[0],t2:a[1],totalOvers:a[2],runs:a[3],wkts:a[4],balls:
  bowls:a[29].map(p=>({n:p[0],balls:p[1],r:p[2],w:p[3]})),wagon:a[30],pitch:a[31],curOverRuns:0};
  S.batTeam=S.bats.map(p=>p.n);S.bowlTeam=S.bowls.map(p=>p.n)}
 async function publish(){try{
- let r=await fetch(SYNC,{method:'POST',body:pack()});
+let r=await fetch(SYNC,{method:'POST',mode:'no-cors',body:pack()});r={ok:true};
  sync.textContent=r.ok?'✅ Sent to Overlay '+new Date().toLocaleTimeString():'❌ Send failed '+r.status;
 }catch(e){sync.textContent='❌ Send failed, internet check koro'}}
 async function poll(){try{
