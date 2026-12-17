@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Raihan Live</title>
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <style>
 body{font-family:Arial;background:#07162e;color:#fff;margin:0;padding:12px}
 button{padding:13px;margin:4px;border:0;border-radius:10px;font-size:17px;font-weight:bold;cursor:pointer}
@@ -45,7 +46,7 @@ animation:pop 1s ease infinite alternate;text-align:center}
 .target{font-size:15px}.ball{width:31px;height:31px;font-size:14px}.label{font-size:12px}
 .vs b{font-size:30px}#courtesy{font-size:14px}#anim div{font-size:70px}}
 </style></head><body>
-<div id="control"><h2>🏏 Raihan Live Control</h2><div id="sync">Ready</div>
+<div id="control"><h2>🏏 Raihan Live Control</h2><div id="sync">Connecting...</div>
 <div class="card"><h3>Match Setup</h3>
 <input id="t1" value="BAK"><input id="t2" value="RAI"><input id="overs" type="number" value="20">
 <label>Toss Winner</label><select id="tossWinner"></select>
@@ -97,36 +98,23 @@ Fahim</textarea>
 <div id="overlay"><div id="full"></div><div id="anim"><div id="animText"></div></div>
 <div id="wrap"><div id="courtesy">Courtesy- MD RAIHAN KHAN</div><div class="bar" id="bar"></div></div></div>
 <script>
-const API='https://api.npoint.io/';
+const TOPIC='raihan/live/ntb209a59';
 let isOverlay=location.href.includes('overlay');
-let roomId=new URLSearchParams(location.search).get('id')||localStorage.getItem('roomId3')||'';
 if(isOverlay){document.body.style.background='transparent';
  document.getElementById('control').style.display='none';
  document.getElementById('overlay').style.display='block'}
 let S=isOverlay?null:JSON.parse(localStorage.getItem('proMatch')||'null'),hist=[];
-function pack(){return [S.t1,S.t2,S.totalOvers,S.runs,S.wkts,S.balls,S.target,S.inn,
- S.last,S.thisOver,S.fow,S.partnership.r,S.partnership.b,S.lastWicket,S.graphic,
- S.result,S.anim.text,S.anim.ts,S.toss,S.striker,S.non,S.bowler,
- S.bats.map(p=>[p.n,p.r,p.b,p.f,p.s,p.out]),S.bowls.map(p=>[p.n,p.balls,p.r,p.w])]}
-function unpack(a){S={t1:a[0],t2:a[1],totalOvers:a[2],runs:a[3],wkts:a[4],balls:a[5],target:a[6],inn:a[7],
- last:a[8],thisOver:a[9],fow:a[10],partnership:{r:a[11],b:a[12]},lastWicket:a[13],graphic:a[14],
- result:a[15],anim:{text:a[16],ts:a[17]},toss:a[18],striker:a[19],non:a[20],bowler:a[21],
- bats:a[22].map(p=>({n:p[0],r:p[1],b:p[2],f:p[3],s:p[4],out:p[5]})),
- bowls:a[23].map(p=>({n:p[0],balls:p[1],r:p[2],w:p[3]})),curOverRuns:0}}
-async function publish(){try{
- let body=JSON.stringify({s:pack()});
- let r=roomId?await fetch(API+roomId,{method:'POST',headers:{'Content-Type':'application/json'},body}):null;
- if(!r||!r.ok){
-  r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body});
-  let o=await r.json();roomId=o.id;localStorage.setItem('roomId3',roomId)}
- sync.innerHTML=(r.ok?'✅ Sent to Overlay':'❌ Send failed '+r.status)+
-  '<br>Prism Overlay Link:<br>'+location.origin+location.pathname+'?overlay&id='+roomId;
-}catch(e){sync.textContent='❌ '+e.name+': '+e.message}}
-async function poll(){if(!roomId)return;try{
- let r=await fetch(API+roomId+'?t='+Date.now());
- let o=await r.json();if(o.s){unpack(o.s);render()}
-}catch(e){}}
-if(isOverlay){poll();setInterval(poll,2000)}
+let client=mqtt.connect('wss://broker.hivemq.com:8884/mqtt');
+client.on('connect',()=>{
+ if(!isOverlay)sync.innerHTML='✅ Connected<br>Prism Overlay Link:<br>'+
+  location.origin+location.pathname+'?overlay';
+ client.subscribe(TOPIC,{qos:1});
+ if(!isOverlay&&S)publish()});
+client.on('message',(t,m)=>{if(isOverlay){try{S=JSON.parse(m.toString());render()}catch(e){}}});
+client.on('error',e=>{if(!isOverlay)sync.textContent='❌ '+e.message});
+function publish(){if(client.connected)client.publish(TOPIC,JSON.stringify(S),{qos:1,retain:true});
+ if(!isOverlay)sync.innerHTML='✅ Sent to Overlay '+new Date().toLocaleTimeString()+
+ '<br>Prism Overlay Link:<br>'+location.origin+location.pathname+'?overlay'}
 function save(){localStorage.setItem('proMatch',JSON.stringify(S));publish();render()}
 function fillToss(){tossWinner.innerHTML=`<option>${t1.value}</option><option>${t2.value}</option>`}
 if(!isOverlay){t1.oninput=fillToss;t2.oninput=fillToss;fillToss()}
@@ -135,7 +123,7 @@ function setup(){let bat=batTeam.value.split('\n').filter(Boolean),bowl=bowlTeam
  if(first!=t1.value)[bat,bowl]=[bowl,bat];
  S={t1:first,t2:first==t1.value?t2.value:t1.value,totalOvers:+overs.value,
  runs:0,wkts:0,balls:0,target:0,inn:1,last:[],thisOver:[],fow:[],partnership:{r:0,b:0},
- lastWicket:'',graphic:'none',curOverRuns:0,result:'',anim:{text:'',ts:0},
+ lastWicket:'',graphic:'none',result:'',anim:{text:'',ts:0},
  toss:tossWinner.value+' won toss & chose to '+tossDecision.value,
  bats:bat.map(n=>({n,r:0,b:0,f:0,s:0,out:''})),bowls:bowl.map(n=>({n,balls:0,r:0,w:0})),
  striker:0,non:1,bowler:0};save()}
